@@ -81,6 +81,13 @@ of `python-3.11.9-embed-amd64.zip`; the pinned SHA-256 is still enforced. Set
 `SHADOWBROKER_BACKEND_PYTHON` only when the production backend interpreter is
 outside the normal `backend/venv` location.
 
+Only git-tracked backend files (plus the installed `backend/node_modules`)
+are staged, so local leftovers such as old venvs, `graphify-out/` or caches
+never ship. Rust builds (the desktop shell, `privacy_core`, the browser wasm)
+run with `--remap-path-prefix` for the home folder and the checkout, and
+`scripts/build-privacy.cjs check` fails the build if the staged backend,
+`companion-www` or the shell binary still names either path.
+
 When an installed runtime layout changes, the desktop updater removes legacy
 virtualenv directories and their marker after copying the new bundle. The
 operator's `.env`, `data/`, and unrelated runtime files remain preserved.
@@ -124,6 +131,20 @@ https://github.com/BigBodyCobain/Shadowbroker/releases/latest/download/latest.js
 
 For GitHub releases, upload `latest.json`, the installer (`.msi` / `.exe`), and
 the matching `.sig` files generated under `src-tauri/target/release/bundle/`.
+
+The source ZIP (`ShadowBroker_vX.Y.Z.zip`) is signed with the same key:
+
+```bash
+cargo tauri signer sign ShadowBroker_vX.Y.Z.zip
+```
+
+Upload the resulting `ShadowBroker_vX.Y.Z.zip.sig` next to the ZIP. ZIP and
+source installs verify it against the public key in
+`backend/services/updater.py` (which must equal the one in
+`tauri.conf.json`) and refuse a release whose ZIP has no valid signature
+unless the operator pins `MESH_UPDATE_SHA256`. `SHA256SUMS.txt` is only a
+consistency check.
+
 Tauri updater signing verifies update packages only; it does not remove Windows
 SmartScreen warnings. Windows public trust still requires a real code-signing
 certificate later.
