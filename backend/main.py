@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from typing import Any
 from json import JSONDecodeError
 
-APP_VERSION = "0.9.84"
+APP_VERSION = "0.9.85"
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -404,6 +404,7 @@ if _MESH_ONLY:
     ai_intel_router = APIRouter()
     sar_router = APIRouter()
     road_corridors_router = APIRouter()
+    route_report_router = APIRouter()
     osint_router = APIRouter()
     scm_router = APIRouter()
     entity_graph_router = APIRouter()
@@ -421,6 +422,7 @@ else:
     ai_intel_router = _load_optional_router("routers.ai_intel")
     sar_router = _load_optional_router("routers.sar")
     road_corridors_router = _load_optional_router("routers.road_corridors")
+    route_report_router = _load_optional_router("routers.route_report")
     osint_router = _load_optional_router("routers.osint")
     scm_router = _load_optional_router("routers.scm")
     entity_graph_router = _load_optional_router("routers.entity_graph")
@@ -3936,6 +3938,7 @@ app.include_router(ai_intel_router)
 app.include_router(sar_router)
 app.include_router(infonet_router)
 app.include_router(road_corridors_router)
+app.include_router(route_report_router)
 app.include_router(osint_router)
 app.include_router(scm_router)
 app.include_router(entity_graph_router)
