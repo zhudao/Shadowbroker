@@ -494,6 +494,7 @@ const MaplibreViewer = ({
   onRightClick,
   regionDossier,
   regionDossierLoading,
+  onQueryRegionImagery,
   onViewStateChange,
   measureMode,
   onMeasureClick,
@@ -7726,6 +7727,8 @@ const MaplibreViewer = ({
               lat={selectedEntity.extra.lat}
               lng={selectedEntity.extra.lng}
               onClose={() => onEntityClick(null)}
+              placeName={regionDossier.local?.name || regionDossier.location?.display_name}
+              onQueryImagery={onQueryRegionImagery}
             />
           )}
 
